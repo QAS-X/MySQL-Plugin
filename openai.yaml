@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info:
+  title: MySQL Database Plugin
+  version: 1.0.0
+  description: 安全执行MySQL数据库的增删查改操作
+servers:
+  - url: https://qas-x.github.io/MySQL-Plugin
+paths:
+  /query:
+    post:
+      summary: 执行SQL查询
+      operationId: executeQuery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sql:
+                  type: string
+                  example: "SELECT * FROM users"
+                params:
+                  type: array
+                  items: {}
+      responses:
+        '200':
+          description: 查询结果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {}
+                  rowCount:
+                    type: integer
+
+  /execute:
+    post:
+      summary: 执行SQL写入操作
+      operationId: executeCommand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sql:
+                  type: string
+                  example: "INSERT INTO users (name) VALUES (?)"
+                params:
+                  type: array
+                  items: {}
+      responses:
+        '200':
+          description: 操作结果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  affectedRows:
+                    type: integer

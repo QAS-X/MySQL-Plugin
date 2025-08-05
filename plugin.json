@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "MySQL数据库管理器",
+  "name_for_model": "mysql_manager",
+  "description_for_human": "安全连接并操作MySQL数据库的插件，支持查询、插入、更新和删除操作",
+  "description_for_model": "通过安全连接操作MySQL数据库的插件。支持执行SQL查询、插入新记录、更新现有数据和删除记录。使用前需配置数据库连接。",
+  "auth": {
+    "type": "service_http",
+    "authorization_type": "bearer",
+    "verification_tokens": {
+      "openai": "your_verification_token_here"
+    }
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://yourdomain.com/openapi.yaml"
+  }
+}
